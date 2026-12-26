@@ -150,6 +150,25 @@ export function AuthPage({ onLogin, onRegister }: AuthPageProps) {
                 <Button disabled={submitting} size="large" type="submit" variant="contained">
                   {submitting ? "Please wait..." : mode === "login" ? "Sign in" : "Create account"}
                 </Button>
+                <Button
+                  disabled={submitting}
+                  size="large"
+                  type="button"
+                  variant="outlined"
+                  onClick={async () => {
+                    setSubmitting(true);
+                    setError(null);
+                    try {
+                      await onLogin("admin@guardian.local", "SecurePass123!");
+                    } catch (err) {
+                      setError(err instanceof Error ? err.message : "Demo login failed.");
+                    } finally {
+                      setSubmitting(false);
+                    }
+                  }}
+                >
+                  One-Click Demo Admin Login
+                </Button>
                 <Typography color="text.secondary" variant="body2">
                   Demo login: admin@guardian.local / SecurePass123!
                 </Typography>
